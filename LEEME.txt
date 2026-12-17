@@ -1,0 +1,3 @@
+Dot Mini 0.4 — candidato para Brave. Ventana de llamada: silenciar, reactivar, colgar y cierre tras detectar el fin.
+Detecta también la señal ámbar dentro del avatar cuando ese contenido local es legible. Analiza solo los píxeles de la vista del personaje, sin capturar pantalla, audio ni conversaciones, sin guardarlos ni transmitirlos. Si el navegador no permite leerlos, no muestra una señal inventada. Esta lectura aún no está validada en vivo en Brave.
+Después de terminar la llamada, desactiva la versión anterior en brave://extensions, carga descomprimida esta carpeta y recarga Dot. No desactives protecciones y no uses la consola.

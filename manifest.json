@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Dot Mini (candidato)","version":"0.4.0","description":"Panel flotante local para los controles visibles de una llamada web de Dot.","content_scripts":[{"matches":["https://chatgpt.com/dots/*"],"js":["call-state.js","mini.js"],"run_at":"document_idle"}]}

@@ -1,0 +1,23 @@
+{
+  "open": "Abrir panel flotante de Dot Mini",
+  "unavailable": "Ventana flotante no disponible",
+  "openError": "No se pudo abrir Dot Mini",
+  "ended": "Los controles de la llamada dejaron de estar visibles.",
+  "busy": "Dot trabajando",
+  "idle": "Dot en reposo",
+  "signal": "Señal de Dot",
+  "muted": "Llamada · Micrófono silenciado",
+  "active": "Llamada · Micrófono activo",
+  "notDetected": "Llamada no detectada",
+  "unmute": "Reactivar",
+  "mute": "Silenciar",
+  "hang": "Colgar",
+  "ending": "Finalizando…",
+  "checking": "Comprobando el cambio…",
+  "notConfirmed": "Dot no confirmó el cambio. Revísalo en la pestaña.",
+  "checkingCall": "Comprobando llamada…",
+  "language": "Idioma",
+  "load": "Cargar JSON",
+  "invalid": "JSON de idioma no válido.",
+  "loaded": "Idioma cargado."
+}

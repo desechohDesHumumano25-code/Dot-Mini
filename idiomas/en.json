@@ -1,0 +1,23 @@
+{
+  "open": "Open the Dot Mini floating panel",
+  "unavailable": "Floating window unavailable",
+  "openError": "Could not open Dot Mini",
+  "ended": "The call controls are no longer visible.",
+  "busy": "Dot is working",
+  "idle": "Dot is idle",
+  "signal": "Dot signal",
+  "muted": "Call · Microphone muted",
+  "active": "Call · Microphone on",
+  "notDetected": "No call detected",
+  "unmute": "Unmute",
+  "mute": "Mute",
+  "hang": "Hang up",
+  "ending": "Ending call…",
+  "checking": "Checking the change…",
+  "notConfirmed": "Dot did not confirm the change. Check the original tab.",
+  "checkingCall": "Checking call…",
+  "language": "Language",
+  "load": "Load JSON",
+  "invalid": "Invalid language JSON.",
+  "loaded": "Language file loaded."
+}

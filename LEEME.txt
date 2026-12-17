@@ -1,3 +1,4 @@
-Dot Mini 0.4 — candidato para Brave. Ventana de llamada: silenciar, reactivar, colgar y cierre tras detectar el fin.
-Detecta también la señal ámbar dentro del avatar cuando ese contenido local es legible. Analiza solo los píxeles de la vista del personaje, sin capturar pantalla, audio ni conversaciones, sin guardarlos ni transmitirlos. Si el navegador no permite leerlos, no muestra una señal inventada. Esta lectura aún no está validada en vivo en Brave.
-Después de terminar la llamada, desactiva la versión anterior en brave://extensions, carga descomprimida esta carpeta y recarga Dot. No desactives protecciones y no uses la consola.
+Dot Mini 0.5 — candidato bilingüe.
+ES: en la ventana flotante elige ES o EN. Cargar JSON importa un archivo local de hasta 8 KiB con las mismas claves de idiomas/es.json o idiomas/en.json. Puedes incluir solo las claves que quieras cambiar; las restantes quedan en español. Dot Mini guarda localmente el idioma y, si lo cargas, el diccionario; no guarda las llamadas.
+EN: select ES or EN in the floating panel. Load JSON imports a local language file up to 8 KiB using the keys in idiomas/es.json or idiomas/en.json. Missing keys use Spanish. Dot Mini stores the chosen language and the optional dictionary locally, not your calls.
+El candidato aún no está comprobado en una llamada real con Brave. El indicador experimental de actividad conserva sus límites.

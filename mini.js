@@ -1,12 +1,28 @@
 (() => {
   "use strict";
+  let lang="es", custom=null;
+  const phrase=(key)=>DotMiniLanguage.phrase(lang,key,custom);
+  const remember=()=>chrome.storage.local.set({dotMiniLang:lang,dotMiniPack:custom}).catch(()=>{});
+  const translateUI=()=>{
+    launch.setAttribute("aria-label",phrase("open"));
+    if(pane&&!pane.win.closed){
+      pane.win.document.documentElement.lang=lang==="en"?"en":"es";
+      pane.select.value=lang;
+      pane.select.setAttribute("aria-label",phrase("language"));
+      pane.upload.textContent=phrase("load");
+      pane.end.textContent=phrase("hang");
+      pane.result.textContent=pane.feedback?phrase(pane.feedback):"";
+      check();
+    }
+  };
+  const feedback=(key)=>{if(pane){pane.feedback=key;pane.result.textContent=key?phrase(key):"";}};
   const mine = "dot-mini-launcher-01";
   if (document.getElementById(mine)) return;
   const launch = document.createElement("button");
   launch.id=mine;
   launch.type="button";
   launch.textContent="Dot Mini";
-  launch.setAttribute("aria-label","Abrir panel flotante de Dot Mini");
+  launch.setAttribute("aria-label",phrase("open"));
   launch.style.cssText="position:fixed;bottom:10px;left:10px;z-index:2147483646;padding:6px 10px;border:1px solid #777;border-radius:6px;background:#272b32;color:#fff;font:13px system-ui;cursor:pointer";
   document.body.append(launch);
   let pane, observer, queued=false, pending=null;
@@ -107,26 +123,26 @@
       clearTimeout(pane.closeTimer); pane.closeTimer=null;
     }
     const visual=lampInAvatar(info.native,state);
-    const mark=info.activity==="busy"?"Dot trabajando":info.activity==="idle"?"Dot en reposo":(visual||info.avatarSignal)?"Señal de Dot":"";
+    const mark=info.activity==="busy"?phrase("busy"):info.activity==="idle"?phrase("idle"):(visual||info.avatarSignal)?phrase("signal"):"";
     if(pane.lamp.textContent!==mark) pane.lamp.textContent=mark;
     pane.lamp.hidden=!mark;
     pane.lamp.dataset.busy=String(info.activity==="busy" || visual || info.avatarSignal);
     if(pending && pending.kind==="mic" && state && state.muted!==pending.before) {
       clearTimeout(pending.timeout);
       pending=null;
-      pane.result.textContent=state ? "" : "Los controles de la llamada dejaron de estar visibles.";
+      feedback(state ? "" : "ended");
     }
-    pane.status.textContent=state ? (state.muted ? "Llamada · Micrófono silenciado" : "Llamada · Micrófono activo") : "Llamada no detectada";
-    pane.mic.textContent=state?.muted ? "Reactivar" : "Silenciar";
+    pane.status.textContent=state ? (state.muted ? phrase("muted") : phrase("active")) : phrase("notDetected");
+    pane.mic.textContent=state?.muted ? phrase("unmute") : phrase("mute");
     pane.mic.disabled=pane.end.disabled=!state||!!pending;
   }
   function activate(kind) {
     const {state}=read();
     if(!state || pending) {check(); return;}
     const node=kind==="end"?state.end:state.mic;
-    pane.result.textContent=kind==="end"?"Finalizando…":"Comprobando el cambio…";
+    feedback(kind==="end"?"ending":"checking");
     pending={kind,before:state.muted,timeout:setTimeout(()=>{
-      pending=null; pane.result.textContent="Dot no confirmó el cambio. Revísalo en la pestaña."; check();
+      pending=null; feedback("notConfirmed"); check();
     },3000)};
     node.click();
     check();
@@ -134,10 +150,10 @@
   async function open() {
     if(!isDot()) return;
     if(pane && !pane.win.closed){pane.win.focus();return;}
-    if(!window.documentPictureInPicture?.requestWindow){launch.textContent="Ventana flotante no disponible";return;}
+    if(!window.documentPictureInPicture?.requestWindow){launch.textContent=phrase("unavailable");return;}
     let win;
-    try { win=await window.documentPictureInPicture.requestWindow({width:248,height:126}); }
-    catch {launch.textContent="No se pudo abrir Dot Mini";return;}
+    try { win=await window.documentPictureInPicture.requestWindow({width:252,height:154}); }
+    catch {launch.textContent=phrase("openError");return;}
     const d=win.document;
     d.title="Dot Mini";
     const css=d.createElement("style");
@@ -146,11 +162,38 @@
     const add=(tag,text,parent=d.body)=>{let n=d.createElement(tag);n.textContent=text;parent.append(n);return n;};
     add("strong","Dot Mini");
     const lamp=add("span","");lamp.id="lamp";lamp.hidden=true;lamp.setAttribute("role","status");
-    const status=add("p","Comprobando llamada…"); status.setAttribute("role","status");
+    const status=add("p",phrase("checkingCall")); status.setAttribute("role","status");
     const controls=add("div","");
-    const mic=add("button","Silenciar",controls),end=add("button","Colgar",controls);
+    const mic=add("button",phrase("mute"),controls),end=add("button",phrase("hang"),controls);
     const result=add("p","");result.id="result";result.setAttribute("aria-live","polite");
-    pane={win,status,mic,end,result,lamp,closeTimer:null,hadCall:false};
+    const select=add("select","",controls);
+    for(const [id,title] of [["es","ES"],["en","EN"],["custom","JSON"]]){
+      const option=add("option",title,select); option.value=id;
+      if(id==="custom")option.hidden=!custom;
+    }
+    const input=add("input","");input.type="file";input.accept=".json,application/json";input.hidden=true;
+    const upload=add("button",phrase("load"));
+    upload.style.cssText="min-height:24px;padding:1px 5px;margin-top:3px;font-size:11px";
+    const panel={win,status,mic,end,result,lamp,closeTimer:null,hadCall:false,select,upload,feedback:""};
+    pane=panel;
+    select.addEventListener("change",()=>{
+      const pick=select.value;
+      if(pick==="es"||pick==="en"||(pick==="custom"&&custom)){lang=pick;remember();translateUI();}
+    });
+    upload.addEventListener("click",()=>input.click());
+    input.addEventListener("change",async()=>{
+      const file=input.files?.[0];input.value="";
+      if(!file)return;
+      try{
+        if(file.size>8192)throw Error("size");
+        const pack=DotMiniLanguage.unpack(JSON.parse(await file.text()));
+        if(pane!==panel)return;
+        if(!pack)throw Error("format");
+        custom=pack;lang="custom";select.options[2].hidden=false;
+        feedback("loaded");remember();translateUI();
+      }catch{if(pane===panel)feedback("invalid");}
+    });
+    translateUI();
     mic.addEventListener("click",()=>activate("mic"));
     end.addEventListener("click",()=>activate("end"));
     observer=new MutationObserver(()=>{
@@ -170,5 +213,11 @@
     },{once:true});
     check();
   }
+  chrome.storage.local.get(["dotMiniLang","dotMiniPack"]).then(saved=>{
+    custom=DotMiniLanguage.unpack(saved.dotMiniPack);
+    if(saved.dotMiniLang==="en" || (saved.dotMiniLang==="custom"&&custom))lang=saved.dotMiniLang;
+    if(pane) pane.select.options[2].hidden=!custom;
+    translateUI();
+  }).catch(()=>{});
   launch.addEventListener("click",open);
 })();

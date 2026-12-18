@@ -1,0 +1,8 @@
+{
+  "extensionDescription": {
+    "message": "Separate Dot call and tab audio controls. Runs entirely in Brave without a Windows installer."
+  },
+  "toolbarTitle": {
+    "message": "Link this ChatGPT tab to Dat"
+  }
+}

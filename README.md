@@ -1,51 +1,35 @@
-# Dot Mini · v0.5.0
+# Dat · Brave 1.0.6
 
-[Español](#español) · [English](#english)
+[Español](#español) · [English](#english) · [Versiones anteriores / Older releases](https://github.com/desechohDesHumumano25-code/Dot-Mini/releases)
 
 ## Español
 
-Complemento no oficial para Brave de escritorio. Abre una ventana flotante con el estado de la llamada de Dot y los controles para silenciar, reactivar y colgar. Requiere que Brave permita ventanas flotantes de documentos.
+Dat (antes Dot Mini) es una extensión no oficial para Brave de escritorio. Muestra una tarjeta flotante para las llamadas de Dot en ChatGPT y separa el audio de la pestaña del micrófono. No necesita un programa de Windows.
 
-### Inicio rápido
+1. [Descarga Dat 1.0.6](./downloads/Dat_Brave_1.0.6_Tarjeta_Flotante.zip) y descomprime el ZIP.
+2. En `brave://extensions`, activa **Modo de desarrollador** y selecciona **Cargar descomprimida**. Elige **Dat**, la carpeta con `manifest.json`. Desactiva cualquier edición anterior de Dat antes de probar.
+3. Desde la pestaña de Dot, pulsa el icono de Dat. Si aparece **Abrir Dat encima**, pulsa ese botón. En la prueba de Brave en Windows se usaron ambos clics.
+4. Mantén abierta la pestaña de origen. La tarjeta usa **Imagen en imagen**, conserva el marco de Brave y sigue visible al cambiar de pestaña sin abrir otra pestaña de Dat.
 
-1. Descarga [el ZIP de Dot Mini 0.5](https://github.com/desechohDesHumumano25-code/Dot-Mini/releases/tag/v0.5.0) y descomprímelo.
-2. En `brave://extensions`, activa **Modo de desarrollador** y usa **Cargar descomprimida** con la carpeta que contiene `manifest.json`.
-3. Abre Dot y, durante una llamada, pulsa **Dot Mini** dentro de la pestaña. No recargues si ya estás en una llamada que quieras mantener.
+La apertura y la persistencia se verificaron en Brave para Windows. No es una garantía para otros navegadores, sistemas o perfiles. Dat puede silenciar el audio de la pestaña vinculada; el botón del micrófono solo se habilita si Dat reconoce el control de la llamada en ChatGPT.
 
-### Idioma
-
-Una sola extensión, con español por defecto y selector **ES/EN**. **Cargar JSON** importa un diccionario local que usa las claves de `idiomas/es.json` o `idiomas/en.json`. La preferencia se guarda localmente.
-
-### Qué se probó
-
-La ventana y el silenciamiento se comprobaron en Brave/Windows durante el desarrollo. El autocierre depende de que la página confirme el fin de la llamada. El **indicador de actividad no funcionó en la prueba real de Brave** y no se considera una función lista. El complemento no toma audio ni graba la pantalla, no requiere cuenta aparte, no almacena el contenido de la llamada y no envía datos a servidores propios.
-
-SHA-256 del ZIP: `5ea0a692e3f70da742f3f2f95b60b2278fd65cb9de11e77bb746c5549e3b6436`.
-
-### Próxima idea: Visor Mini de trabajo
-
-Ventana flotante de solo lectura para mostrar la vista compartida de una pestaña y el progreso seleccionado de una tarea en Linux, sin exponer el resto de la sesión. Propuesta en la lista; no implementada. No se ha comprobado si un complemento puede reutilizar directamente la vista que hoy aparece en el chat.
+**Permisos:** sitio `https://chatgpt.com/*` y `storage` para preferencias y estado de la extensión. Esta versión no graba audio o pantalla, no almacena el contenido de la llamada ni lo envía a servidores propios. El selector ES/EN está en la tarjeta.
 
 ## English
 
-An unofficial add-on for Brave desktop. Dot Mini opens a floating panel with the Dot call status and controls to mute, unmute, or hang up. Brave must support Document Picture-in-Picture.
+Dat (formerly Dot Mini) is an unofficial Brave desktop extension. It shows a floating card for Dot calls on ChatGPT and keeps tab audio and microphone controls separate. No Windows companion app is needed.
 
-### Quick start
+1. [Download Dat 1.0.6](./downloads/Dat_Brave_1.0.6_Tarjeta_Flotante.zip) and extract it.
+2. Open `brave://extensions`, turn on **Developer mode**, and select **Load unpacked**. Choose **Dat**, the folder containing `manifest.json`. Disable older Dat editions before testing.
+3. Click the Dat icon from the Dot tab. If **Abrir Dat encima** appears, click it. Both clicks were needed in the Brave for Windows test.
+4. Keep the source tab open. The card uses **Picture-in-Picture**, keeps Brave's window frame, and stays visible when switching tabs without opening an extra Dat tab.
 
-1. Download [the Dot Mini 0.5 ZIP](https://github.com/desechohDesHumumano25-code/Dot-Mini/releases/tag/v0.5.0) and extract it.
-2. Open `brave://extensions`, enable **Developer mode**, and select **Load unpacked**. Choose the folder containing `manifest.json`.
-3. Open Dot. During a call, click **Dot Mini** inside the page. Do not reload a page if you want to keep its current call.
+Opening the card and switching tabs were verified in Brave for Windows. Other browsers, operating systems, and profiles were not verified. Dat can mute the linked tab's audio; the microphone button is only enabled when Dat recognizes ChatGPT's call control.
 
-### Language
+**Permissions:** `https://chatgpt.com/*` and `storage` for extension preferences and state. This version does not record audio or the screen, store call content, or send it to servers of its own. The card includes an ES/EN selector.
 
-One extension, with Spanish by default and an **ES/EN** selector. **Load JSON** imports a local dictionary using the keys in `idiomas/es.json` or `idiomas/en.json`. The preference is stored locally.
+## Código y cambios / Source and changes
 
-### What was tested
-
-Opening the panel and muting the microphone were tested in Brave on Windows. Automatic closure depends on the page confirming that the call ended. The **activity indicator did not work in the live Brave test** and is not a supported feature. The add-on does not capture audio, record your screen, store call content, or send data to its own servers. No separate account is required.
-
-### Future idea: Floating work viewer
-
-A read-only floating window for the shared view of a browser tab and selected progress from a Linux task, without exposing the rest of the session. This is a proposal, not an implemented feature. Reusing the existing browser view in chat has not been verified.
-
-The ZIP checksum above applies to both language sections.
+- [Dat 1.0.6](./Dat) · [Notas de versión / Release notes](./docs/Dat-1.0.6.md)
+- The original root-level extension is the legacy 0.5 version. For 1.0.6, use the `Dat` folder above.
+- ZIP SHA-256: `d32a56f1ba3c380a9c09aaec608007e58fff9a01079453b2444a9ff076c1e922`
